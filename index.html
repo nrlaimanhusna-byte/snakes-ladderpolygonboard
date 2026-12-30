@@ -3,1075 +3,188 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dam Ular: 4.1 Regular Polygons</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Fredoka (playful headers) & Inter (crisp body/UI) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <title>Snakes &amp; Ladders: 4.1 Regular Polygons (KSSM Form 2)</title>
   <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      background: linear-gradient(135deg, #fef3c7 0%, #dcfce7 35%, #e0f2fe 70%, #fce7f3 100%);
-      color: #0f172a;
-      -webkit-tap-highlight-color: transparent;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    h1, h2, h3, .font-display {
-      font-family: 'Fredoka', 'Inter', sans-serif;
-    }
-
-    /* Jungle board frame */
-    .jungle-frame {
-      background: linear-gradient(145deg, #78350f 0%, #92400e 45%, #451a03 100%);
-      box-shadow: 0 18px 40px -10px rgba(69, 26, 3, 0.45), inset 0 2px 4px rgba(254, 243, 199, 0.35);
-    }
-
-    /* True CSS 3D Cube Dice */
-    .dice-scene {
-      width: 84px;
-      height: 84px;
-      perspective: 520px;
-    }
-    .dice-cube {
-      width: 100%;
-      height: 100%;
-      position: relative;
-      transform-style: preserve-3d;
-      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .dice-cube.tumbling {
-      animation: cubeTumble 0.72s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
-    }
-    @keyframes cubeTumble {
-      0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1); }
-      50% { transform: rotateX(320deg) rotateY(260deg) rotateZ(90deg) scale(1.12); }
-      100% { transform: rotateX(720deg) rotateY(540deg) rotateZ(180deg) scale(1); }
-    }
-    .dice-face {
-      position: absolute;
-      inset: 0;
-      border-radius: 18px;
-      background: linear-gradient(145deg, #ffffff 0%, #fef9c3 65%, #fde68a 100%);
-      border: 2.5px solid #d97706;
-      box-shadow: inset 0 0 12px rgba(217, 119, 6, 0.18);
-      backface-visibility: hidden;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: repeat(3, 1fr);
-      padding: 11px;
-      place-items: center;
-    }
-    .pip {
-      width: 13px;
-      height: 13px;
-      border-radius: 9999px;
-      background: radial-gradient(circle at 35% 35%, #334155, #0f172a);
-      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.45);
-    }
-    .pip-red {
-      background: radial-gradient(circle at 35% 35%, #fb7185, #be123c);
-    }
-    .face-1 { transform: rotateY(0deg) translateZ(42px); }
-    .face-2 { transform: rotateX(90deg) translateZ(42px); }
-    .face-3 { transform: rotateY(90deg) translateZ(42px); }
-    .face-4 { transform: rotateY(-90deg) translateZ(42px); }
-    .face-5 { transform: rotateX(-90deg) translateZ(42px); }
-    .face-6 { transform: rotateY(180deg) translateZ(42px); }
-
-    /* 3D Glossy Game Tokens */
-    .board-token {
-      transition: left 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.25s ease;
-      box-shadow: 0 5px 10px rgba(15, 23, 42, 0.42), inset 0 3px 4px rgba(255, 255, 255, 0.55), inset 0 -3px 4px rgba(0, 0, 0, 0.28);
-    }
-    @keyframes tokenHop {
-      0%, 100% { transform: translate(-50%, -50%) scale(1); }
-      50% { transform: translate(-50%, -95%) scale(1.18); }
-    }
-    .token-hopping {
-      animation: tokenHop 0.38s ease-out;
-    }
-
-    /* Realistic Snake Animations */
-    @keyframes snakeSway {
-      0%, 100% { transform: translateX(0px) rotate(0deg); }
-      50% { transform: translateX(2.5px) rotate(0.45deg); }
-    }
-    @keyframes snakeSwayAlt {
-      0%, 100% { transform: translateX(0px) rotate(0deg); }
-      50% { transform: translateX(-2.5px) rotate(-0.45deg); }
-    }
-    .snake-group-a { transform-origin: center; animation: snakeSway 4.2s ease-in-out infinite; }
-    .snake-group-b { transform-origin: center; animation: snakeSwayAlt 4.8s ease-in-out infinite; }
-
-    @keyframes tongueFlick {
-      0%, 62%, 100% { transform: scaleX(0); opacity: 0; }
-      68%, 84% { transform: scaleX(1.05); opacity: 1; }
-      74% { transform: scaleX(0.45); opacity: 0.9; }
-      79% { transform: scaleX(1.15); opacity: 1; }
-    }
-    .snake-tongue {
-      transform-box: fill-box;
-      transform-origin: left center;
-      animation: tongueFlick 2.8s ease-in-out infinite;
-    }
-
-    @keyframes climbGlow {
-      0%, 100% { transform: translateY(0px); opacity: 0.9; }
-      50% { transform: translateY(-3px); opacity: 1; filter: drop-shadow(0 0 6px #10b981); }
-    }
-    .ladder-arrow { animation: climbGlow 1.6s ease-in-out infinite; }
-
-    @keyframes tollPulse {
-      0%, 100% { box-shadow: inset 0 0 0 2.5px #4f46e5, 0 0 0 0 rgba(79, 70, 229, 0.25); }
-      50% { box-shadow: inset 0 0 0 3.5px #6366f1, 0 0 12px 1px rgba(99, 102, 241, 0.45); }
-    }
-    .toll-tile { animation: tollPulse 2.1s infinite ease-in-out; }
-
-    @keyframes modalIn {
-      from { opacity: 0; transform: translateY(14px) scale(0.96); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .modal-animate { animation: modalIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-
-    @keyframes nagShake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-6px); }
-      40% { transform: translateX(6px); }
-      60% { transform: translateX(-4px); }
-      80% { transform: translateX(4px); }
-    }
-    .nag-shake { animation: nagShake 0.42s ease-in-out; }
-
-    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
-    .custom-scroll::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 9999px; }
-    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
-    #board-svg-overlay { pointer-events: none; }
+    :root { --bg:#0f172a; --card:#1e293b; --ink:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --toll:#f59e0b; --ladder:#22c55e; --snake:#ef4444; }
+    * { box-sizing:border-box; font-family:system-ui,-apple-system,sans-serif; }
+    body { margin:0; background:var(--bg); color:var(--ink); padding:16px; }
+    .wrap { max-width:1100px; margin:0 auto; display:grid; gap:16px; grid-template-columns:2fr 1fr; }
+    @media (max-width:860px) { .wrap { grid-template-columns:1fr; } }
+    header { max-width:1100px; margin:0 auto 12px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
+    h1 { font-size:1.2rem; margin:0; }
+    .board { display:grid; grid-template-columns:repeat(6,1fr); gap:6px; background:#0b1120; padding:10px; border-radius:12px; }
+    .tile { background:var(--card); border:1px solid #334155; border-radius:8px; min-height:84px; padding:6px; cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; position:relative; }
+    .tile.active { outline:2px solid var(--accent); }
+    .tile.toll { border-color:var(--toll); background:#2d210b; }
+    .tile.ladder { border-color:var(--ladder); }
+    .tile.snake { border-color:var(--snake); }
+    .num { font-weight:700; font-size:.9rem; }
+    .tag { font-size:.68rem; color:var(--muted); }
+    .panel { background:var(--card); border:1px solid #334155; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; }
+    button { background:var(--accent); color:#062033; border:0; border-radius:8px; padding:9px 12px; font-weight:700; cursor:pointer; }
+    button.secondary { background:#334155; color:var(--ink); }
+    .ans { background:#0f172a; border-left:3px solid var(--ladder); padding:10px; border-radius:6px; display:none; }
+    .ans.show { display:block; }
+    .dice-box { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
   </style>
 </head>
-<body class="flex flex-col">
-
-  <!-- ================= HEADER ================= -->
-  <header class="bg-white/90 backdrop-blur-md border-b-2 border-amber-200/80 sticky top-0 z-30 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 via-teal-500 to-indigo-600 flex items-center justify-center shadow-lg border-2 border-white shrink-0">
-          <svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round">
-            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2" fill="rgba(255,255,255,0.18)" />
-            <circle cx="12" cy="12" r="2.6" fill="#fde047" stroke="none" />
-          </svg>
-        </div>
-        <div>
-          <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight leading-none">
-            Dam Ular: <span class="bg-gradient-to-r from-indigo-600 via-fuchsia-600 to-emerald-600 bg-clip-text text-transparent">4.1 Regular Polygons</span>
-          </h1>
-          <p class="text-xs font-semibold text-slate-600 mt-1">
-            KSSM Form 2 Mathematics · DSKP 4.1.1 Properties &amp; 4.1.2 Construction &amp; Rationales
-          </p>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2 flex-wrap">
-        <button id="btn-mute" type="button" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold text-xs sm:text-sm border-2 border-amber-200 shadow-sm transition cursor-pointer">
-          🔊 SFX On
-        </button>
-        <button id="btn-rubric" type="button" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-50 to-purple-50 hover:from-indigo-100 hover:to-purple-100 text-indigo-800 font-bold text-xs sm:text-sm border-2 border-indigo-200 shadow-sm transition cursor-pointer">
-          Teacher Rubric (LO3)
-        </button>
-        <button id="btn-reset" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-700 font-bold text-xs sm:text-sm border-2 border-slate-200 hover:border-rose-300 shadow-sm transition cursor-pointer">
-          Reset Game
-        </button>
-      </div>
+<body>
+  <header>
+    <h1>Snakes &amp; Ladders: 4.1 Regular Polygons (KSSM Form 2)</h1>
+    <div class="dice-box">
+      <button id="rollBtn">Roll Dice</button>
+      <span id="diceOut">Dice: -</span>
+      <span id="posOut">Position: 1</span>
     </div>
   </header>
 
-  <!-- ================= MAIN CONTENT ================= -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-
-    <!-- LEFT COLUMN: Board -->
-    <section class="lg:col-span-7 xl:col-span-8 flex flex-col gap-3.5">
-      <div class="bg-white/95 backdrop-blur-sm rounded-2xl p-3 border-2 border-amber-200/80 shadow-sm flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
-        <div class="flex flex-wrap items-center gap-3">
-          <span class="flex items-center gap-1.5 text-slate-700">
-            <span class="w-4 h-4 rounded-md bg-gradient-to-br from-sky-200 to-amber-200 border border-slate-300 inline-block"></span>
-            4.1.1 Polygon Tiles
-          </span>
-          <span class="flex items-center gap-1.5 text-emerald-700">
-            <span class="w-4 h-4 rounded-md bg-emerald-200 border-2 border-emerald-500 inline-block"></span>
-            Wooden Ladder
-          </span>
-          <span class="flex items-center gap-1.5 text-rose-700">
-            <span class="w-4 h-4 rounded-md bg-rose-200 border-2 border-rose-500 inline-block"></span>
-            Snake Trap
-          </span>
-          <span class="flex items-center gap-1.5 text-indigo-700">
-            <span class="w-4 h-4 rounded-md bg-indigo-200 border-2 border-indigo-600 inline-block"></span>
-            Blueprint Toll (4.1.2)
-          </span>
-        </div>
-        <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 text-[11px] font-extrabold">
-          Mandatory stops: Tile 10 &amp; Tile 22
-        </span>
+  <div class="wrap">
+    <div class="board" id="board"></div>
+    <aside class="panel">
+      <div>
+        <div class="tag" id="tileMeta">Tile 1 · Start</div>
+        <h2 id="tileTitle" style="margin:4px 0 0;font-size:1.05rem;">No Question</h2>
       </div>
-
-      <div class="jungle-frame rounded-3xl p-2.5 sm:p-4 relative">
-        <div id="board-wrapper" class="relative w-full aspect-[5/6] max-h-[700px] mx-auto select-none rounded-2xl overflow-hidden border-[3px] border-amber-200/90 bg-white shadow-inner">
-          <div id="board-grid" class="grid grid-cols-5 grid-rows-6 w-full h-full relative z-10"></div>
-          <svg id="board-svg-overlay" class="absolute inset-0 w-full h-full z-20" viewBox="0 0 500 600" preserveAspectRatio="none"></svg>
-          <div id="tokens-layer" class="absolute inset-0 w-full h-full z-30 pointer-events-none"></div>
-        </div>
+      <p id="questionText" style="margin:0;line-height:1.5;">Start from Tile 1. Click any tile (2–30, except TOLL 10 &amp; 22) to view its question.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="toggleAns" class="secondary">Show Answer</button>
+        <button id="resetBtn" class="secondary">Reset</button>
       </div>
-    </section>
-
-    <!-- RIGHT COLUMN: 3D Dice Controls & Live Log -->
-    <aside class="lg:col-span-5 xl:col-span-4 flex flex-col gap-4">
-
-      <div class="bg-white/95 backdrop-blur-sm rounded-3xl p-5 border-2 border-indigo-100 shadow-lg">
-        <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
-          <div>
-            <p class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-500">Active Turn</p>
-            <div class="flex items-center gap-2 mt-0.5">
-              <span id="current-team-dot" class="w-4 h-4 rounded-full bg-indigo-600 inline-block shadow border border-white"></span>
-              <h2 id="current-team-name" class="text-xl font-bold text-slate-900">Team Alpha</h2>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-1.5 bg-amber-50 p-1 rounded-xl border border-amber-200">
-            <span class="text-[11px] font-bold text-amber-800 pl-1.5 pr-1">Teams:</span>
-            <select id="team-count-select" class="bg-white text-slate-800 text-xs font-extrabold rounded-lg px-2 py-1 border border-amber-300 cursor-pointer">
-              <option value="2">2</option>
-              <option value="3">3</option>
-              <option value="4" selected>4</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- True CSS 3D Cube Dice -->
-        <div class="flex items-center gap-4">
-          <div class="dice-scene shrink-0 flex items-center justify-center">
-            <div id="dice-cube" class="dice-cube" style="transform: rotateX(-18deg) rotateY(24deg);">
-              <!-- Face 1 -->
-              <div class="dice-face face-1">
-                <span></span><span></span><span></span>
-                <span></span><span class="pip pip-red"></span><span></span>
-                <span></span><span></span><span></span>
-              </div>
-              <!-- Face 2 -->
-              <div class="dice-face face-2">
-                <span class="pip"></span><span></span><span></span>
-                <span></span><span></span><span></span>
-                <span></span><span></span><span class="pip"></span>
-              </div>
-              <!-- Face 3 -->
-              <div class="dice-face face-3">
-                <span class="pip"></span><span></span><span></span>
-                <span></span><span class="pip"></span><span></span>
-                <span></span><span></span><span class="pip"></span>
-              </div>
-              <!-- Face 4 -->
-              <div class="dice-face face-4">
-                <span class="pip"></span><span></span><span class="pip"></span>
-                <span></span><span></span><span></span>
-                <span class="pip"></span><span></span><span class="pip"></span>
-              </div>
-              <!-- Face 5 -->
-              <div class="dice-face face-5">
-                <span class="pip"></span><span></span><span class="pip"></span>
-                <span></span><span class="pip pip-red"></span><span></span>
-                <span class="pip"></span><span></span><span class="pip"></span>
-              </div>
-              <!-- Face 6 -->
-              <div class="dice-face face-6">
-                <span class="pip"></span><span></span><span class="pip"></span>
-                <span class="pip"></span><span></span><span class="pip"></span>
-                <span class="pip"></span><span></span><span class="pip"></span>
-              </div>
-            </div>
-          </div>
-
-          <div class="flex-1 flex flex-col gap-2">
-            <button id="btn-roll" type="button" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 hover:from-indigo-700 hover:via-violet-700 hover:to-fuchsia-700 active:translate-y-0.5 text-white font-display font-bold text-base sm:text-lg shadow-[0_5px_0_#4338ca,0_10px_20px_rgba(79,70,229,0.3)] transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
-              Roll 3D Dice!
-            </button>
-            <p id="turn-status-msg" class="text-xs font-semibold text-slate-600 text-center min-h-[18px]">
-              Roll to move across the polygon board!
-            </p>
-          </div>
-        </div>
-
-        <div class="mt-4">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Team Standings</span>
-            <span class="text-[10px] font-medium text-slate-400">Click team name to rename</span>
-          </div>
-          <div id="team-scoreboard" class="grid grid-cols-2 gap-2.5"></div>
-        </div>
-      </div>
-
-      <!-- Live Verification Log -->
-      <div class="bg-white/95 backdrop-blur-sm rounded-3xl border-2 border-emerald-100 shadow-lg flex flex-col overflow-hidden max-h-[430px]">
-        <div class="px-4 py-3.5 bg-gradient-to-r from-emerald-50 to-teal-50 border-b border-emerald-200/80 flex items-center justify-between gap-2">
-          <div>
-            <h3 class="text-sm font-bold text-emerald-900">Live Verification Log</h3>
-            <p class="text-[11px] text-emerald-700/80 font-medium">Proof-of-Play, reason gate &amp; timestamps</p>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <button id="btn-copy-log" type="button" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-indigo-50 text-indigo-700 border border-emerald-200 text-xs font-bold cursor-pointer">
-              Copy
-            </button>
-            <button id="btn-export-log" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">
-              Export CSV
-            </button>
-          </div>
-        </div>
-        <div id="log-container" class="p-3 overflow-y-auto custom-scroll flex flex-col gap-2 flex-1 min-h-[160px] bg-slate-50/60">
-          <div id="log-empty" class="text-center py-8 px-4">
-            <p class="text-xs font-bold text-slate-400">No moves logged yet.</p>
-            <p class="text-[11px] text-slate-400 mt-1">Answered tiles, snakes, ladders, and Blueprint Toll rationales appear here.</p>
-          </div>
-        </div>
-      </div>
+      <div class="ans" id="answerBox"></div>
     </aside>
-  </main>
-
-  <!-- ================= CHALLENGE MODAL (WITH 2-MIN TIMER & STRICT REASON-GATE) ================= -->
-  <div id="challenge-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/65 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto">
-    <div class="bg-white rounded-3xl shadow-2xl border-2 border-white w-full max-w-2xl overflow-hidden modal-animate my-auto">
-      <div id="modal-header" class="px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-indigo-50">
-        <div class="flex items-center gap-2">
-          <span id="modal-badge" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wide bg-indigo-600 text-white">4.1.1 Tile</span>
-          <h3 id="modal-title" class="text-base sm:text-lg font-bold text-slate-900">Tile 1</h3>
-        </div>
-        <div class="flex items-center gap-2">
-          <!-- 2-Minute Countdown Timer -->
-          <div id="timer-pill" class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border-2 border-indigo-200 text-xs font-black text-indigo-900">
-            <span>⏱</span>
-            <span id="timer-display">02:00</span>
-            <button id="btn-timer-toggle" type="button" class="ml-1 px-1.5 py-0.5 rounded bg-indigo-100 hover:bg-indigo-200 text-[10px] cursor-pointer">Pause</button>
-            <button id="btn-timer-reset" type="button" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] cursor-pointer">Reset</button>
-          </div>
-          <span id="modal-team-pill" class="px-3 py-1 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-700">Team Alpha</span>
-        </div>
-      </div>
-
-      <div class="p-5 sm:p-6 space-y-4 max-h-[75vh] overflow-y-auto custom-scroll">
-        <div id="modal-prompt" class="text-sm sm:text-base font-semibold text-slate-800 leading-relaxed"></div>
-
-        <!-- Optional SVG Construction Preview -->
-        <div id="modal-svg-section" class="hidden rounded-2xl bg-indigo-50/70 border-2 border-indigo-200 p-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-700">Interactive Construction Preview</span>
-            <div class="flex items-center gap-1.5">
-              <button id="btn-svg-prev" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-indigo-200 text-xs font-bold text-slate-700 cursor-pointer disabled:opacity-40">◀ Prev</button>
-              <span id="svg-step-label" class="text-xs font-extrabold text-indigo-900 px-1.5">Step 1 / 4</span>
-              <button id="btn-svg-next" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-xs font-bold text-white cursor-pointer disabled:opacity-40">Next ▶</button>
-            </div>
-          </div>
-          <div class="flex flex-col sm:flex-row items-center gap-4">
-            <div class="w-44 h-44 bg-white rounded-xl border-2 border-indigo-200 shadow-inner flex items-center justify-center shrink-0 p-2">
-              <svg id="construction-svg" viewBox="0 0 200 200" class="w-full h-full"></svg>
-            </div>
-            <div class="flex-1 text-left">
-              <p id="svg-step-title" class="text-sm font-extrabold text-slate-800 mb-1"></p>
-              <p id="svg-step-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Options -->
-        <div id="modal-options" class="grid grid-cols-1 gap-2.5"></div>
-
-        <!-- Strict Reason-Gate Input -->
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <label for="modal-rationale-input" class="block text-xs font-bold text-slate-700 uppercase tracking-wide">
-              Mandatory Geometric Reason (Min 18 chars + cue)
-            </label>
-            <label class="flex items-center gap-1.5 text-[11px] font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-lg border border-amber-200 cursor-pointer">
-              <input id="teacher-override-toggle" type="checkbox" class="accent-amber-600 cursor-pointer" />
-              Teacher Override
-            </label>
-          </div>
-          <textarea id="modal-rationale-input" rows="2" placeholder="e.g., Exterior angle = 360° ÷ 8 = 45°, so interior = 180° − 45° = 135°, and symmetry = 8..." class="w-full rounded-xl border-2 border-slate-200 px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
-          <p id="reason-status-hint" class="text-[11px] font-semibold text-slate-500">
-            Include at least 18 characters and a geometric cue (angle, sum, exterior, 360, 180, symmetry, radius, chord, bisect, polygon, etc.).
-          </p>
-        </div>
-
-        <!-- Repeating Nag Alert Banner -->
-        <div id="nag-alert-banner" class="hidden rounded-2xl p-3.5 bg-rose-600 text-white border-2 border-rose-800 shadow-lg">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <p id="nag-alert-title" class="text-xs font-black uppercase tracking-wider">🚨 Reason Gate Alert (#1)</p>
-              <p id="nag-alert-body" class="text-xs sm:text-sm font-semibold mt-0.5"></p>
-            </div>
-            <button id="btn-dismiss-nag" type="button" class="px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-xs font-bold shrink-0 cursor-pointer">OK</button>
-          </div>
-        </div>
-
-        <!-- Feedback Banner -->
-        <div id="modal-feedback" class="hidden rounded-2xl p-3.5 text-sm font-semibold border-2"></div>
-      </div>
-
-      <div class="px-5 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2.5">
-        <button id="btn-submit-answer" type="button" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold text-sm shadow-md cursor-pointer">
-          Submit Answer &amp; Reason
-        </button>
-        <button id="btn-continue-turn" type="button" class="hidden px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-sm shadow-md cursor-pointer">
-          Continue Turn →
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= TEACHER RUBRIC (LO3) MODAL ================= -->
-  <div id="rubric-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto">
-    <div class="bg-white rounded-3xl shadow-2xl border-2 border-white w-full max-w-5xl overflow-hidden modal-animate my-auto">
-      <div class="px-5 py-4 bg-gradient-to-r from-indigo-700 via-purple-700 to-slate-800 text-white flex items-center justify-between">
-        <div>
-          <h3 class="text-lg font-bold">Teacher Rubric (LO3) — Dam Ular Assessment</h3>
-          <p class="text-xs text-indigo-200">Aligned to KSSM Mathematics 4.1.1 (Properties) &amp; 4.1.2 (Construction &amp; Rationales)</p>
-        </div>
-        <button id="btn-close-rubric" type="button" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold text-lg cursor-pointer">✕</button>
-      </div>
-      <div class="p-4 sm:p-6 overflow-x-auto custom-scroll">
-        <table class="w-full text-left border-collapse min-w-[700px] text-xs sm:text-sm">
-          <thead>
-            <tr class="bg-slate-100 text-slate-700">
-              <th class="p-3 border border-slate-200 font-extrabold w-1/5">Criterion</th>
-              <th class="p-3 border border-slate-200 font-extrabold bg-emerald-50 text-emerald-800 w-1/5">Exemplary (4)</th>
-              <th class="p-3 border border-slate-200 font-extrabold bg-indigo-50 text-indigo-800 w-1/5">Proficient (3)</th>
-              <th class="p-3 border border-slate-200 font-extrabold bg-amber-50 text-amber-800 w-1/5">Developing (2)</th>
-              <th class="p-3 border border-slate-200 font-extrabold bg-rose-50 text-rose-800 w-1/5">Beginning (1)</th>
-            </tr>
-          </thead>
-          <tbody class="text-slate-700">
-            <tr>
-              <td class="p-3 border border-slate-200 font-bold bg-slate-50">4.1.1 Properties &amp; Angle Reasoning</td>
-              <td class="p-3 border border-slate-200">Accurately solves interior, exterior, symmetry, and composite-polygon tiles; clearly explains why a rule holds.</td>
-              <td class="p-3 border border-slate-200">Mostly accurate across tiles and ladders; minor slip on one composite or exterior-angle prompt.</td>
-              <td class="p-3 border border-slate-200">Relies on rote formulas; struggles to distinguish interior vs. exterior angles.</td>
-              <td class="p-3 border border-slate-200">Frequent calculation errors; unable to justify angle or symmetry claims.</td>
-            </tr>
-            <tr>
-              <td class="p-3 border border-slate-200 font-bold bg-slate-50">4.1.2 Construction &amp; Rationales</td>
-              <td class="p-3 border border-slate-200">Completes all checkpoint constructions (Tile 10 &amp; Tile 22) with accurate, step-by-step rationales.</td>
-              <td class="p-3 border border-slate-200">Completes checkpoints with minor precision issues; rationales are mostly clear.</td>
-              <td class="p-3 border border-slate-200">Partial construction or vague rationales.</td>
-              <td class="p-3 border border-slate-200">Skips checkpoints or cannot justify construction steps.</td>
-            </tr>
-            <tr>
-              <td class="p-3 border border-slate-200 font-bold bg-slate-50">Team Verification Log</td>
-              <td class="p-3 border border-slate-200">Complete tile-by-tile log with working, caught misconceptions, and rationales.</td>
-              <td class="p-3 border border-slate-200">Log covers most tiles and checkpoints with brief working.</td>
-              <td class="p-3 border border-slate-200">Sparse log; missing working on several tiles.</td>
-              <td class="p-3 border border-slate-200">Incomplete or missing team log.</td>
-            </tr>
-            <tr>
-              <td class="p-3 border border-slate-200 font-bold bg-slate-50">Time &amp; Collaboration</td>
-              <td class="p-3 border border-slate-200">Submits verified board/log within the 20–25 min window with balanced group roles.</td>
-              <td class="p-3 border border-slate-200">Finishes slightly over time or with minor coordination gaps.</td>
-              <td class="p-3 border border-slate-200">Needs repeated teacher intervention to stay on track.</td>
-              <td class="p-3 border border-slate-200">Does not complete core checkpoints within session.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= WINNER MODAL ================= -->
-  <div id="winner-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl shadow-2xl border-2 border-amber-200 max-w-md w-full p-6 text-center modal-animate">
-      <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-amber-300 to-yellow-500 text-white flex items-center justify-center mb-4 shadow-lg text-4xl">🏆</div>
-      <h2 id="winner-title" class="text-2xl font-bold text-slate-900">Team Alpha Wins!</h2>
-      <p class="text-sm text-slate-600 mt-2">Reached Tile 30 after conquering all polygon challenges and construction checkpoints. Export your CSV log for LO3 grading.</p>
-      <div class="flex items-center justify-center gap-3 mt-6">
-        <button id="btn-winner-export" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm cursor-pointer">Export CSV</button>
-        <button id="btn-winner-reset" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm cursor-pointer">Play Again</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast -->
-  <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-xl text-xs font-semibold items-center gap-2">
-    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-    <span id="toast-msg">Copied!</span>
   </div>
 
   <script>
-    // ---------------- CONFIG ----------------
-    const TOTAL_TILES = 30, COLS = 5, ROWS = 6;
-    const CHALLENGE_SECONDS = 120; // 2 minutes
-    const TEAMS_CONFIG = [
-      { id: 0, name: 'Team Alpha', color: '#4f46e5', lightBg: 'bg-indigo-50', borderClass: 'border-indigo-400', short: 'A' },
-      { id: 1, name: 'Team Beta',  color: '#059669', lightBg: 'bg-emerald-50', borderClass: 'border-emerald-400', short: 'B' },
-      { id: 2, name: 'Team Gamma', color: '#d97706', lightBg: 'bg-amber-50', borderClass: 'border-amber-400', short: 'G' },
-      { id: 3, name: 'Team Delta', color: '#e11d48', lightBg: 'bg-rose-50', borderClass: 'border-rose-400', short: 'D' }
-    ];
-    const TILE_PALETTES = [
-      'from-rose-100 to-orange-100', 'from-amber-100 to-yellow-100', 'from-sky-100 to-cyan-100',
-      'from-emerald-100 to-teal-100', 'from-violet-100 to-purple-100', 'from-pink-100 to-fuchsia-100'
-    ];
-    const LADDERS = { 4: 14, 9: 19, 16: 26 };
-    const SNAKES = {
-      17: { full: 6,  half: 11, skin: ['#16a34a', '#15803d', '#bef264', '#facc15'], anim: 'snake-group-a' },
-      24: { full: 12, half: 18, skin: ['#ea580c', '#c2410c', '#fed7aa', '#fef08a'], anim: 'snake-group-b' },
-      28: { full: 15, half: 21, skin: ['#be123c', '#881337', '#fda4af', '#fde047'], anim: 'snake-group-a' }
-    };
-    const TOLL_TILES = [10, 22];
-
-    const REASON_CUES = [
-      'angle', 'angles', 'sum', 'exterior', 'interior', '360', '180', 'symmetry',
-      'radius', 'chord', 'bisect', 'polygon', 'sides', 'equilateral', 'compass', 'protractor', 'degree'
-    ];
-
-    const CONSTRUCTIONS = {
-      hexagon: [
-        { title: 'Step 1: Draw Construction Circle', desc: 'Set compass radius r equal to the side length and draw a circle centered at O.', svg: '<circle cx="100" cy="100" r="68" fill="none" stroke="#6366f1" stroke-width="2.5" stroke-dasharray="5,4"/><circle cx="100" cy="100" r="4" fill="#1e293b"/><line x1="100" y1="100" x2="168" y2="100" stroke="#059669" stroke-width="2.8"/><text x="128" y="92" font-size="13" font-weight="bold" fill="#059669">r</text>' },
-        { title: 'Step 2: Mark Equal Chords', desc: 'Keep radius r fixed and mark 6 equal arcs around the circumference.', svg: '<circle cx="100" cy="100" r="68" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4,4"/><polygon points="168,100 134,41.1 66,41.1 32,100 66,158.9 134,158.9" fill="none" stroke="#4f46e5" stroke-width="2" stroke-dasharray="3,3"/>' },
-        { title: 'Step 3: 60° Central Angles', desc: 'Each chord = r forms an equilateral triangle with 60° central angle (360° ÷ 6).', svg: '<circle cx="100" cy="100" r="68" fill="none" stroke="#cbd5e1" stroke-width="1.5"/><polygon points="100,100 168,100 134,41.1" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2.2"/><text x="114" y="88" font-size="13" font-weight="bold" fill="#4f46e5">60°</text>' },
-        { title: 'Step 4: Complete Regular Hexagon', desc: 'Connect all 6 vertices; each interior angle is 120°.', svg: '<polygon points="168,100 134,41.1 66,41.1 32,100 66,158.9 134,158.9" fill="#d1fae5" stroke="#059669" stroke-width="3.2"/><text x="100" y="104" text-anchor="middle" font-size="13" font-weight="bold" fill="#065f46">120° each</text>' }
-      ],
-      octagon: [
-        { title: 'Step 1: Perpendicular Axes', desc: 'Draw two perpendicular diameters (90° quadrants) inside a circle.', svg: '<circle cx="100" cy="100" r="68" fill="none" stroke="#6366f1" stroke-width="2" stroke-dasharray="5,4"/><line x1="32" y1="100" x2="168" y2="100" stroke="#334155" stroke-width="2"/><line x1="100" y1="32" x2="100" y2="168" stroke="#334155" stroke-width="2"/>' },
-        { title: 'Step 2: Bisect Into 45°', desc: 'Bisect each 90° quadrant so 360° ÷ 8 = 45° central angles.', svg: '<circle cx="100" cy="100" r="68" fill="none" stroke="#94a3b8" stroke-width="1.5"/><line x1="51.9" y1="51.9" x2="148.1" y2="148.1" stroke="#4f46e5" stroke-width="2.2"/><line x1="51.9" y1="148.1" x2="148.1" y2="51.9" stroke="#4f46e5" stroke-width="2.2"/><text x="118" y="88" font-size="13" font-weight="bold" fill="#4f46e5">45°</text>' },
-        { title: 'Step 3: Compounding Error Trap', desc: 'Repeating a tiny protractor error × 8 prevents closure.', svg: '<circle cx="100" cy="100" r="68" fill="none" stroke="#cbd5e1" stroke-width="1.5"/><polyline points="168,100 148.1,51.9 100,32 51.9,51.9 32,100 51.9,148.1 100,168 148.1,148.1 163,115" fill="none" stroke="#e11d48" stroke-width="2.8" stroke-dasharray="4,2"/><text x="100" y="104" text-anchor="middle" font-size="12" font-weight="bold" fill="#be123c">Gap × 8!</text>' },
-        { title: 'Step 4: Complete Regular Octagon', desc: 'Join all 8 vertices; each interior angle is 135°.', svg: '<polygon points="168,100 148.1,51.9 100,32 51.9,51.9 32,100 51.9,148.1 100,168 148.1,148.1" fill="#e0e7ff" stroke="#4f46e5" stroke-width="3.2"/><text x="100" y="104" text-anchor="middle" font-size="13" font-weight="bold" fill="#312e81">135° each</text>' }
-      ]
+    const SPECIAL = {
+      4: { to: 14, kind: 'ladder', label: 'Ladder → 14' },
+      9: { to: 19, kind: 'ladder', label: 'Ladder → 19' },
+      10: { kind: 'toll', label: 'TOLL 4.1.2' },
+      16: { to: 6, kind: 'snake', label: 'Snake → 6' },
+      17: { to: 27, kind: 'ladder', label: 'Ladder → 27' },
+      22: { kind: 'toll', label: 'TOLL 4.1.2' },
+      24: { to: 13, kind: 'snake', label: 'Snake → 13' },
+      29: { to: 18, kind: 'snake', label: 'Snake → 18' }
     };
 
     const QUESTIONS = {
-  1: null,
-  2: { q: "Nyatakan satu sifat geometri utama yang membezakan poligon sekata daripada poligon tak sekata.", a: "Semua sisi sama panjang dan semua sudut pedalaman sama besar." },
-  3: { q: "Hitung satu sudut pedalaman bagi segi empat sama.", a: "90° ((4 - 2) × 180° ÷ 4 = 90°)." },
-  4: { q: "Tangga 4→14: Mengapa hasil tambah sudut peluaran poligon cembung sentiasa 360°?", a: "Satu pusingan lengkap mengelilingi perimeter kembali ke arah asal, tanpa bergantung kepada n." },
-  5: { q: "Berapakah paksi simetri bagi pentagon sekata?", a: "5 paksi simetri (poligon sekata bersisi n mempunyai n paksi simetri)." },
-  6: { q: "Cari satu sudut peluaran bagi heksagon sekata.", a: "60° (360° ÷ 6 = 60°)." },
-  7: { q: "Hitung hasil tambah sudut pedalaman bagi heptagon.", a: "900° ((7 - 2) × 180° = 900°)." },
-  8: { q: "Jika sudut pedalaman poligon sekata ialah 135°, apakah sudut peluarannya?", a: "45° (180° - 135° = 45°)." },
-  9: { q: "Tangga 9→19: Jelaskan hubungan antara sudut peluaran dan sudut pedalaman poligon sekata.", a: "Saling melengkapi pada garis lurus: pedalaman + peluaran = 180°." },
-  10: null,
-  11: { q: "Hitung satu sudut pedalaman bagi dekagon sekata.", a: "144° (peluaran 36°, pedalaman 180° - 36° = 144°)." },
-  12: { q: "Berapakah bilangan sisi (n) poligon sekata jika setiap sudut pedalamannya 120°?", a: "6 sisi (peluaran 60°, n = 360° ÷ 60° = 6)." },
-  13: { q: "Nyatakan hasil tambah sudut pedalaman bagi nonagon.", a: "1260° ((9 - 2) × 180° = 1260°)." },
-  14: { q: "Mengapa segi empat tepat bukan poligon sekata walaupun semua sudutnya 90°?", a: "Panjang sisi bersebelahan tidak semestinya sama." },
-  15: { q: "Cari sudut tengah bagi setiap sektor apabila membina dodekagon sekata (12 sisi) menggunakan sudut pusat.", a: "30° (360° ÷ 12 = 30°)." },
-  16: { q: "Ular 16→6: Ralat lazim — 540° ialah hasil tambah pentagon, bukan satu sudut. Betulkan.", a: "Satu sudut pedalaman pentagon sekata = 540° ÷ 5 = 108°." },
-  17: { q: "Tangga 17→27: Jika sudut peluaran = 24°, berapakah n bagi poligon sekata dan nyatakan sebab?", a: "n = 15 sisi (360° ÷ 24° = 15), membahagi 360° sama rata." },
-  18: { q: "Berapakah satu sudut peluaran bagi oktagon sekata?", a: "45° (360° ÷ 8 = 45°)." },
-  19: { q: "Hitung satu sudut pedalaman bagi heptagon sekata (bundarkan kepada 2 tempat perpuluhan).", a: "128.57° (180° - 360° ÷ 7)." },
-  20: { q: "Mengapa pembinaan heksagon sekata dengan jangka lukis boleh menggunakan jejari yang sama sebagai panjang sisi?", a: "Membentuk 6 segi tiga sama sisi bersudut pusat 60°." },
-  21: { q: "Jika hasil tambah sudut pedalaman suatu poligon ialah 1800°, berapakah bilangan sisinya?", a: "12 sisi ((n - 2) × 180° = 1800°)." },
-  22: null,
-  23: { q: "Berapakah sudut peluaran bagi poligon sekata bersisi 20 (icosagon)?", a: "18° (360° ÷ 20 = 18°)." },
-  24: { q: "Ular 24→13: Bandingkan simetri paksi poligon sekata dengan poligon tak sekata.", a: "Poligon sekata bersisi n ada n paksi simetri; poligon tak sekata biasanya tiada atau kurang." },
-  25: { q: "Hitung satu sudut pedalaman bagi poligon sekata yang mempunyai sudut peluaran 30°.", a: "150° (180° - 30° = 150°)." },
-  26: { q: "Dalam pembinaan sudut 60° menggunakan jangka lukis dan pembaris lurus, mengapa lengkok diperlukan?", a: "Menetapkan sisi sama panjang supaya terbentuk segi tiga sama sisi." },
-  27: { q: "Adakah 100° boleh menjadi sudut pedalaman bagi poligon sekata? Terangkan.", a: "Tidak; 360° ÷ (180° - 100°) = 4.5 (bukan integer)." },
-  28: { q: "Cari hasil tambah sudut pedalaman bagi dekagon.", a: "1440° ((10 - 2) × 180° = 1440°)." },
-  29: { q: "Ular 29→18: Cari sudut refleks pada bucu kongsi gabungan segi empat sama dan heksagon sekata (tanpa pertindihan).", a: "360° - (90° + 120°) = 150° (semak semula label sudut refleks >180° pada rajah anda)." },
-  30: { q: "Nyatakan satu alasan mengapa semakan sudut peluaran lebih cepat untuk menguji ketepatan poligon sekata.", a: "360° ÷ n hanya perlu satu bahagian tanpa kira jumlah pedalaman dahulu." }
-};
-
-    // ---------------- AUDIO (Web Audio API) ----------------
-    let sfxEnabled = true;
-    let audioCtx = null;
-    function playTone(freq, duration = 0.14, type = 'sine') {
-      if (!sfxEnabled) return;
-      try {
-        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = type;
-        osc.frequency.value = freq;
-        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + duration);
-      } catch (_) {}
-    }
-
-    // ---------------- STATE ----------------
-    let numTeams = 4, teams = [], currentTurnIndex = 0, isRolling = false, gameEnded = false;
-    let verificationLog = [], activeChallenge = null, selectedOptionIndex = null;
-    let currentSvgStep = 0, currentConstructionKey = null;
-    let timerSeconds = CHALLENGE_SECONDS, timerInterval = null, timerPaused = false;
-    let nagInterval = null, nagCount = 0;
-
-    // ---------------- DOM ----------------
-    const $ = (id) => document.getElementById(id);
-    const boardGrid = $('board-grid'), boardSvgOverlay = $('board-svg-overlay'), tokensLayer = $('tokens-layer');
-    const diceCube = $('dice-cube'), btnRoll = $('btn-roll'), turnStatusMsg = $('turn-status-msg');
-    const currentTeamDot = $('current-team-dot'), currentTeamName = $('current-team-name');
-    const teamScoreboard = $('team-scoreboard'), teamCountSelect = $('team-count-select');
-    const logContainer = $('log-container'), logEmpty = $('log-empty');
-    const challengeModal = $('challenge-modal'), modalHeader = $('modal-header'), modalBadge = $('modal-badge');
-    const modalTitle = $('modal-title'), modalTeamPill = $('modal-team-pill'), modalPrompt = $('modal-prompt');
-    const modalOptions = $('modal-options'), modalRationaleInput = $('modal-rationale-input');
-    const teacherOverrideToggle = $('teacher-override-toggle'), reasonStatusHint = $('reason-status-hint');
-    const nagAlertBanner = $('nag-alert-banner'), nagAlertTitle = $('nag-alert-title'), nagAlertBody = $('nag-alert-body');
-    const modalFeedback = $('modal-feedback'), btnSubmitAnswer = $('btn-submit-answer'), btnContinueTurn = $('btn-continue-turn');
-    const timerPill = $('timer-pill'), timerDisplay = $('timer-display');
-    const modalSvgSection = $('modal-svg-section'), constructionSvg = $('construction-svg');
-    const svgStepLabel = $('svg-step-label'), svgStepTitle = $('svg-step-title'), svgStepDesc = $('svg-step-desc');
-
-    function polyPoints(sides, cx, cy, r, rotateDeg = -90) {
-      return Array.from({ length: sides }, (_, i) => {
-        const a = (rotateDeg + (360 / sides) * i) * Math.PI / 180;
-        return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`;
-      }).join(' ');
-    }
-
-    function getTileCoords(tileNum) {
-      const z = tileNum - 1, rFromBottom = Math.floor(z / COLS);
-      const row = (ROWS - 1) - rFromBottom, cInRow = z % COLS;
-      const col = (rFromBottom % 2 === 0) ? cInRow : (COLS - 1 - cInRow);
-      return { row, col };
-    }
-
-    function getTileCenterSVG(tileNum) {
-      const { row, col } = getTileCoords(tileNum);
-      return { x: col * 100 + 50, y: row * 100 + 50 };
-    }
-
-    function getTileIllustration(tileNum) {
-      if (tileNum === 1) return `<svg viewBox="0 0 48 48" class="w-8 h-8 sm:w-10 sm:h-10"><rect x="10" y="7" width="4" height="34" rx="2" fill="#78350f"/><path d="M14 9 L38 15 L14 23 Z" fill="#ef4444"/></svg>`;
-      if (tileNum === 30) return `<svg viewBox="0 0 48 48" class="w-9 h-9 sm:w-11 sm:h-11"><path d="M13 10 H35 V20 C35 27 30 31 24 31 C18 31 13 27 13 20 Z" fill="#facc15" stroke="#ca8a04" stroke-width="2"/><rect x="15" y="37" width="18" height="4" rx="2" fill="#a16207"/></svg>`;
-      if (tileNum === 10) return `<svg viewBox="0 0 48 48" class="w-8 h-8 sm:w-10 sm:h-10"><circle cx="24" cy="24" r="17" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.8" stroke-dasharray="3,2"/><polygon points="${polyPoints(6,24,24,15)}" fill="#818cf8" fill-opacity="0.35" stroke="#3730a3" stroke-width="2"/></svg>`;
-      if (tileNum === 22) return `<svg viewBox="0 0 48 48" class="w-8 h-8 sm:w-10 sm:h-10"><circle cx="24" cy="24" r="17" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.8" stroke-dasharray="3,2"/><polygon points="${polyPoints(8,24,24,15)}" fill="#a78bfa" fill-opacity="0.35" stroke="#4c1d95" stroke-width="2"/></svg>`;
-      const sides = 3 + (tileNum % 8);
-      const colors = ['#f97316', '#06b6d4', '#8b5cf6', '#ec4899', '#10b981', '#eab308', '#3b82f6', '#f43f5e'];
-      const col = colors[tileNum % colors.length];
-      return `<svg viewBox="0 0 48 48" class="w-7 h-7 sm:w-9 sm:h-9"><polygon points="${polyPoints(sides,24,24,16)}" fill="${col}" fill-opacity="0.28" stroke="${col}" stroke-width="2.2"/><line x1="24" y1="8" x2="24" y2="40" stroke="${col}" stroke-width="1.1" stroke-dasharray="2,2"/></svg>`;
-    }
-
-    function buildBoard() {
-      boardGrid.innerHTML = '';
-      const slots = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
-      for (let t = 1; t <= TOTAL_TILES; t++) {
-        const { row, col } = getTileCoords(t);
-        slots[row][col] = t;
-      }
-      for (let r = 0; r < ROWS; r++) {
-        for (let c = 0; c < COLS; c++) {
-          const t = slots[r][c];
-          const cell = document.createElement('div');
-          let palette = `bg-gradient-to-br ${TILE_PALETTES[(t - 1) % TILE_PALETTES.length]}`;
-          let badge = '';
-          if (TOLL_TILES.includes(t)) { palette = 'bg-gradient-to-br from-indigo-200 to-purple-200 toll-tile'; badge = '<span class="text-[8px] font-black px-1.5 py-0.5 rounded-full bg-indigo-700 text-white">TOLL</span>'; }
-          else if (LADDERS[t]) { palette = 'bg-gradient-to-br from-emerald-200 to-lime-200'; badge = `<span class="text-[8px] font-black px-1.5 py-0.5 rounded-full bg-emerald-700 text-white">↑${LADDERS[t]}</span>`; }
-          else if (SNAKES[t]) { palette = 'bg-gradient-to-br from-rose-200 to-orange-200'; badge = `<span class="text-[8px] font-black px-1.5 py-0.5 rounded-full bg-rose-700 text-white">↓${SNAKES[t].full}</span>`; }
-          else if (t === 1) { badge = '<span class="text-[8px] font-black px-1.5 py-0.5 rounded-full bg-amber-600 text-white">START</span>'; }
-          else if (t === 30) { badge = '<span class="text-[8px] font-black px-1.5 py-0.5 rounded-full bg-amber-700 text-white">GOAL</span>'; }
-
-          cell.className = `relative flex flex-col justify-between p-1 sm:p-1.5 ${palette} border border-white/80`;
-          cell.innerHTML = `<div class="flex items-start justify-between"><span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-white/85 flex items-center justify-center text-[10px] sm:text-xs font-black text-slate-800">${t}</span>${badge}</div><div class="flex items-center justify-center flex-1">${getTileIllustration(t)}</div>`;
-          boardGrid.appendChild(cell);
-        }
-      }
-
-      let svg = `<defs><filter id="dropShadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="2" dy="4" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.32"/></filter></defs>`;
-      Object.entries(LADDERS).forEach(([fromStr, toNum]) => {
-        const a = getTileCenterSVG(+fromStr), b = getTileCenterSVG(toNum);
-        const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy);
-        const nx = (-dy / len) * 11, ny = (dx / len) * 11;
-        svg += `<g filter="url(#dropShadow)"><line x1="${a.x+nx}" y1="${a.y+ny}" x2="${b.x+nx}" y2="${b.y+ny}" stroke="#92400e" stroke-width="6.5" stroke-linecap="round"/><line x1="${a.x-nx}" y1="${a.y-ny}" x2="${b.x-nx}" y2="${b.y-ny}" stroke="#92400e" stroke-width="6.5" stroke-linecap="round"/>`;
-        for (let i = 1; i < 6; i++) {
-          const t = i / 6, rx = a.x + dx * t, ry = a.y + dy * t;
-          svg += `<line x1="${rx+nx}" y1="${ry+ny}" x2="${rx-nx}" y2="${ry-ny}" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>`;
-        }
-        svg += `<g class="ladder-arrow" transform="translate(${a.x},${a.y+18})"><polygon points="0,-10 7,0 2.5,0 2.5,7 -2.5,7 -2.5,0 -7,0" fill="#10b981" stroke="#fff" stroke-width="1.2"/></g></g>`;
-      });
-
-      Object.entries(SNAKES).forEach(([headStr, cfg]) => {
-        const s = getTileCenterSVG(+headStr), e = getTileCenterSVG(cfg.full);
-        const [body, dark, belly, eye] = cfg.skin;
-        const c1x = s.x + (s.x > 250 ? -75 : 75), c1y = s.y + (e.y - s.y) * 0.25;
-        const c2x = e.x + (e.x > 250 ? 75 : -75), c2y = e.y - (e.y - s.y) * 0.25;
-        const d = `M ${s.x} ${s.y} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${e.x} ${e.y}`;
-        const ang = Math.atan2(c1y - s.y, c1x - s.x) * 180 / Math.PI;
-        svg += `<g class="${cfg.anim}" filter="url(#dropShadow)">
-          <path d="${d}" fill="none" stroke="${dark}" stroke-width="18" stroke-linecap="round"/>
-          <path d="${d}" fill="none" stroke="${body}" stroke-width="13" stroke-linecap="round"/>
-          <path d="${d}" fill="none" stroke="${belly}" stroke-width="5.5" stroke-dasharray="14,10" stroke-linecap="round"/>
-          <path d="${d}" fill="none" stroke="${dark}" stroke-width="3.2" stroke-dasharray="4,18" opacity="0.7"/>
-          <g transform="translate(${s.x},${s.y}) rotate(${ang})">
-            <g class="snake-tongue" transform="translate(15,0)"><path d="M0,0 L12,0 L17,-4 M12,0 L17,4" fill="none" stroke="#f43f5e" stroke-width="2" stroke-linecap="round"/></g>
-            <ellipse cx="3" cy="0" rx="14" ry="11" fill="${body}" stroke="${dark}" stroke-width="2.2"/>
-            <circle cx="8" cy="-5.2" r="3.2" fill="${eye}" stroke="#0f172a" stroke-width="0.9"/><circle cx="8" cy="5.2" r="3.2" fill="${eye}" stroke="#0f172a" stroke-width="0.9"/>
-          </g>
-        </g>`;
-      });
-      boardSvgOverlay.innerHTML = svg;
-    }
-
-    // ---------------- 3D DICE ROTATIONS ----------------
-    const DICE_ROTATIONS = {
-      1: 'rotateX(0deg) rotateY(0deg)',
-      2: 'rotateX(-90deg) rotateY(0deg)',
-      3: 'rotateX(0deg) rotateY(-90deg)',
-      4: 'rotateX(0deg) rotateY(90deg)',
-      5: 'rotateX(90deg) rotateY(0deg)',
-      6: 'rotateX(0deg) rotateY(180deg)'
+      1: null,
+      2: { q: "State one key geometric property that distinguishes a regular polygon from an irregular polygon.", a: "All sides are equal in length AND all interior angles are equal in measure." },
+      3: { q: "Calculate one interior angle of a square.", a: "90° ((4 - 2) × 180° ÷ 4 = 90°)." },
+      4: { q: "Ladder 4→14: Why is the sum of exterior angles of a convex polygon always 360°?", a: "One full turn around the perimeter returns to the original direction, regardless of n." },
+      5: { q: "How many axes of symmetry does a regular pentagon have?", a: "5 axes of symmetry (an n-sided regular polygon has n axes of symmetry)." },
+      6: { q: "Find one exterior angle of a regular hexagon.", a: "60° (360° ÷ 6 = 60°)." },
+      7: { q: "Calculate the sum of interior angles of a heptagon.", a: "900° ((7 - 2) × 180° = 900°)." },
+      8: { q: "If the interior angle of a regular polygon is 135°, what is its exterior angle?", a: "45° (180° - 135° = 45°)." },
+      9: { q: "Ladder 9→19: Explain the relationship between an exterior angle and an interior angle of a regular polygon.", a: "They are supplementary on a straight line: interior + exterior = 180°." },
+      10: null,
+      11: { q: "Calculate one interior angle of a regular decagon.", a: "144° (exterior 36°, interior 180° - 36° = 144°)." },
+      12: { q: "How many sides (n) does a regular polygon have if each interior angle is 120°?", a: "6 sides (exterior 60°, n = 360° ÷ 60° = 6)." },
+      13: { q: "State the sum of interior angles of a nonagon.", a: "1260° ((9 - 2) × 180° = 1260°)." },
+      14: { q: "Why is a rectangle not a regular polygon even though all its angles are 90°?", a: "Adjacent sides are not necessarily equal in length." },
+      15: { q: "Find the central angle of each sector when constructing a regular dodecagon (12 sides) using central angles.", a: "30° (360° ÷ 12 = 30°)." },
+      16: { q: "Snake 16→6: Common error — 540° is the sum of a pentagon, not one angle. Correct it.", a: "One interior angle of a regular pentagon = 540° ÷ 5 = 108°." },
+      17: { q: "Ladder 17→27: If the exterior angle is 24°, what is n for the regular polygon and give a reason?", a: "n = 15 sides (360° ÷ 24° = 15), because the exterior angle divides 360° equally." },
+      18: { q: "What is one exterior angle of a regular octagon?", a: "45° (360° ÷ 8 = 45°)." },
+      19: { q: "Calculate one interior angle of a regular heptagon (round to 2 decimal places).", a: "128.57° (180° - 360° ÷ 7)." },
+      20: { q: "Why can constructing a regular hexagon with compasses use the same radius as the side length?", a: "Equal radii form 6 equilateral triangles with 60° central angles." },
+      21: { q: "If the sum of interior angles of a polygon is 1800°, how many sides does it have?", a: "12 sides ((n - 2) × 180° = 1800°)." },
+      22: null,
+      23: { q: "What is the exterior angle of a 20-sided regular polygon (icosagon)?", a: "18° (360° ÷ 20 = 18°)." },
+      24: { q: "Snake 24→13: Compare line symmetry in regular polygons versus irregular polygons.", a: "An n-sided regular polygon has n axes of symmetry; irregular polygons usually have none or fewer." },
+      25: { q: "Calculate one interior angle of a regular polygon with an exterior angle of 30°.", a: "150° (180° - 30° = 150°)." },
+      26: { q: "When constructing a 60° angle with compasses and straightedge, why are arcs needed?", a: "They fix equal side lengths so an equilateral triangle is formed." },
+      27: { q: "Can 100° be the interior angle of a regular polygon? Explain.", a: "No; 360° ÷ (180° - 100°) = 4.5 (not an integer)." },
+      28: { q: "Find the sum of interior angles of a decagon.", a: "1440° ((10 - 2) × 180° = 1440°)." },
+      29: { q: "Snake 29→18: Find the reflex angle at the shared vertex of a square and a regular hexagon joined along one side (no overlap).", a: "360° - (90° + 120°) = 150° (recheck your diagram label if you require a reflex angle > 180°)." },
+      30: { q: "State one reason why checking the exterior angle is faster for testing a regular polygon.", a: "360° ÷ n only needs one division without computing the interior sum first." }
     };
 
-    function initGame() {
-      numTeams = +teamCountSelect.value;
-      teams = TEAMS_CONFIG.slice(0, numTeams).map(c => ({ ...c, position: 1, score: 0, tollsCleared: [] }));
-      currentTurnIndex = 0; isRolling = false; gameEnded = false; verificationLog = [];
-      tokensLayer.innerHTML = '';
-      renderScoreboard(); renderTokens(); renderLog(); updateTurnIndicator();
-      btnRoll.disabled = false;
-      turnStatusMsg.textContent = 'Roll to move across the polygon board!';
-    }
+    const boardEl = document.getElementById('board');
+    const tileMeta = document.getElementById('tileMeta');
+    const tileTitle = document.getElementById('tileTitle');
+    const questionText = document.getElementById('questionText');
+    const answerBox = document.getElementById('answerBox');
+    const toggleAns = document.getElementById('toggleAns');
+    const posOut = document.getElementById('posOut');
+    const diceOut = document.getElementById('diceOut');
 
-    function updateTurnIndicator() {
-      const t = teams[currentTurnIndex];
-      currentTeamDot.style.backgroundColor = t.color;
-      currentTeamName.textContent = t.name;
-    }
+    let pos = 1;
+    let selected = 1;
 
-    function renderScoreboard() {
-      teamScoreboard.innerHTML = teams.map((t, idx) => `
-        <div class="p-2.5 rounded-2xl border-2 ${idx === currentTurnIndex ? `${t.lightBg} ${t.borderClass} shadow-md` : 'bg-slate-50 border-slate-200'}">
-          <div class="flex items-center justify-between gap-1">
-            <button type="button" data-rename="${t.id}" class="rename-btn flex items-center gap-1.5 font-extrabold text-xs text-slate-800 truncate hover:underline cursor-pointer">
-              <span class="w-3 h-3 rounded-full shrink-0" style="background:${t.color}"></span>${t.name}
-            </button>
-            <span class="text-[11px] font-black text-slate-700 bg-white px-1.5 py-0.5 rounded-md border border-slate-200">T${t.position}</span>
-          </div>
-          <div class="flex items-center justify-between mt-1.5 text-[10px] font-bold text-slate-500">
-            <span>Pts: <strong class="text-slate-900">${t.score}</strong></span>
-            <span>Tolls: <strong class="text-indigo-700">${t.tollsCleared.length}/2</strong></span>
-          </div>
-        </div>
-      `).join('');
-      document.querySelectorAll('.rename-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const team = teams.find(x => x.id === +btn.dataset.rename);
-          if (!team) return;
-          const next = prompt(`Rename ${team.name}:`, team.name);
-          if (next && next.trim()) {
-            team.name = next.trim().slice(0, 18);
-            team.short = team.name[0].toUpperCase();
-            const tok = $(`token-${team.id}`);
-            if (tok) tok.textContent = team.short;
-            updateTurnIndicator(); renderScoreboard();
-          }
-        });
-      });
-    }
-
-    function renderTokens(hopId = null) {
-      const groups = {};
-      teams.forEach(t => (groups[t.position] = groups[t.position] || []).push(t));
-      const offsets = [[-14, -12], [14, -12], [-14, 12], [14, 12]];
-      teams.forEach(t => {
-        let el = $(`token-${t.id}`);
-        if (!el) {
-          el = document.createElement('div');
-          el.id = `token-${t.id}`;
-          el.className = 'board-token absolute w-6 h-6 sm:w-7 sm:h-7 rounded-full border-2 border-white flex items-center justify-center text-[10px] sm:text-xs font-black text-white -translate-x-1/2 -translate-y-1/2';
-          el.style.backgroundColor = t.color;
-          el.textContent = t.short;
-          tokensLayer.appendChild(el);
-        }
-        const { row, col } = getTileCoords(t.position);
-        const g = groups[t.position], [ox, oy] = g.length > 1 ? offsets[g.indexOf(t) % 4] : [0, 0];
-        el.style.left = `calc(${(col + 0.5) * (100 / COLS)}% + ${ox}px)`;
-        el.style.top = `calc(${(row + 0.5) * (100 / ROWS)}% + ${oy}px)`;
-        if (hopId === t.id) { el.classList.remove('token-hopping'); void el.offsetWidth; el.classList.add('token-hopping'); }
-      });
-    }
-
-    // ---------------- TIMER ----------------
-    function formatTime(sec) {
-      const m = String(Math.floor(sec / 60)).padStart(2, '0');
-      const s = String(sec % 60).padStart(2, '0');
-      return `${m}:${s}`;
-    }
-
-    function startChallengeTimer() {
-      clearInterval(timerInterval);
-      timerSeconds = CHALLENGE_SECONDS;
-      timerPaused = false;
-      $('btn-timer-toggle').textContent = 'Pause';
-      updateTimerUI();
-      timerInterval = setInterval(() => {
-        if (timerPaused) return;
-        timerSeconds = Math.max(0, timerSeconds - 1);
-        updateTimerUI();
-        if (timerSeconds === 0) {
-          playTone(220, 0.35, 'sawtooth');
-          clearInterval(timerInterval);
-        }
-      }, 1000);
-    }
-
-    function updateTimerUI() {
-      timerDisplay.textContent = formatTime(timerSeconds);
-      if (timerSeconds <= 20) {
-        timerPill.className = 'flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-600 border-2 border-rose-800 text-xs font-black text-white animate-pulse';
-      } else {
-        timerPill.className = 'flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border-2 border-indigo-200 text-xs font-black text-indigo-900';
+    function buildOrder() {
+      const order = [];
+      for (let r = 4; r >= 0; r--) {
+        const start = r * 6 + 1;
+        const row = Array.from({ length: 6 }, (_, i) => start + i);
+        if (r % 2 === 1) row.reverse();
+        order.push(...row);
       }
+      return order;
     }
 
-    // ---------------- REASON GATE & NAG LOOP ----------------
-    function validateReason(text) {
-      const trimmed = (text || '').trim();
-      const lower = trimmed.toLowerCase();
-      const hasLength = trimmed.length >= 18;
-      const hasCue = REASON_CUES.some(c => lower.includes(c));
-      return { ok: hasLength && hasCue, hasLength, hasCue };
+    function renderBoard() {
+      boardEl.innerHTML = '';
+      for (const n of buildOrder()) {
+        const sp = SPECIAL[n];
+        const div = document.createElement('div');
+        div.className = 'tile' + (sp ? ` ${sp.kind}` : '') + (n === selected ? ' active' : '');
+        const badge = n === 1 ? 'START' : n === 30 ? 'FINISH' : (sp ? sp.label : `T${n === pos ? ' · Player' : ''}`);
+        div.innerHTML = `<div class="num">${n}${n === pos ? ' 📍' : ''}</div><div class="tag">${badge}</div>`;
+        div.onclick = () => showTile(n);
+        boardEl.appendChild(div);
+      }
+      posOut.textContent = `Position: ${pos}`;
     }
 
-    function triggerNagLoop(reasonCheck) {
-      nagCount++;
-      playTone(330, 0.16, 'square');
-      const msg = !reasonCheck.hasLength
-        ? 'Reason too short (need ≥ 18 characters). Explain your geometric step!'
-        : 'Missing geometric cue (include angle, sum, exterior, interior, 360, 180, symmetry, radius, chord, or bisect).';
-      nagAlertTitle.textContent = `🚨 Reason Gate Alert (#${nagCount})`;
-      nagAlertBody.textContent = msg;
-      nagAlertBanner.classList.remove('hidden');
-      nagAlertBanner.classList.remove('nag-shake');
-      void nagAlertBanner.offsetWidth;
-      nagAlertBanner.classList.add('nag-shake');
-
-      clearInterval(nagInterval);
-      nagInterval = setInterval(() => {
-        if (btnContinueTurn.classList.contains('hidden') && !teacherOverrideToggle.checked) {
-          nagCount++;
-          playTone(310, 0.14, 'square');
-          nagAlertTitle.textContent = `🚨 Still Waiting for Reason (#${nagCount})`;
-          nagAlertBanner.classList.remove('hidden');
-          nagAlertBanner.classList.remove('nag-shake');
-          void nagAlertBanner.offsetWidth;
-          nagAlertBanner.classList.add('nag-shake');
-        } else {
-          clearInterval(nagInterval);
-        }
-      }, 4500);
+    function showTile(n) {
+      selected = n;
+      answerBox.classList.remove('show');
+      toggleAns.textContent = 'Show Answer';
+      const sp = SPECIAL[n];
+      if (n === 1) {
+        tileMeta.textContent = 'Tile 1 · Start';
+        tileTitle.textContent = 'No Question';
+        questionText.textContent = 'The Start tile has no question.';
+        answerBox.textContent = '';
+        toggleAns.style.display = 'none';
+      } else if (sp && sp.kind === 'toll') {
+        tileMeta.textContent = `Tile ${n} · TOLL`;
+        tileTitle.textContent = 'Construction Checkpoint (4.1.2)';
+        questionText.textContent = 'Complete the TOLL construction task for regular polygons and state its rationale.';
+        answerBox.textContent = 'Check angle/side-length accuracy and the rationale of your construction.';
+        toggleAns.style.display = 'inline-block';
+      } else {
+        const item = QUESTIONS[n];
+        tileMeta.textContent = `Tile ${n}${sp ? ' · ' + sp.label : ''}`;
+        tileTitle.textContent = `Question Tile ${n}`;
+        questionText.textContent = item ? item.q : '-';
+        answerBox.textContent = item ? `Answer: ${item.a}` : '';
+        toggleAns.style.display = item ? 'inline-block' : 'none';
+      }
+      renderBoard();
     }
 
-    // ---------------- ROLL & CHALLENGE ----------------
-    btnRoll.addEventListener('click', () => {
-      if (isRolling || gameEnded) return;
-      isRolling = true; btnRoll.disabled = true;
-      const team = teams[currentTurnIndex];
+    document.getElementById('rollBtn').onclick = () => {
       const roll = Math.floor(Math.random() * 6) + 1;
-      diceCube.classList.add('tumbling');
-      playTone(440, 0.12, 'triangle');
-      turnStatusMsg.textContent = `${team.name} is rolling the 3D cube...`;
-
-      setTimeout(() => {
-        diceCube.classList.remove('tumbling');
-        diceCube.style.transform = DICE_ROTATIONS[roll];
-        playTone(660, 0.18, 'sine');
-
-        let target = Math.min(TOTAL_TILES, team.position + roll);
-        let stoppedToll = false;
-        for (const toll of TOLL_TILES) {
-          if (team.position < toll && target > toll && !team.tollsCleared.includes(toll)) {
-            target = toll; stoppedToll = true; break;
-          }
-        }
-        team.position = target;
-        renderTokens(team.id); renderScoreboard();
-        turnStatusMsg.textContent = stoppedToll
-          ? `Rolled ${roll} — Mandatory stop at Blueprint Toll Tile ${target}!`
-          : `${team.name} rolled ${roll} → Tile ${target}.`;
-
-        setTimeout(() => target === TOTAL_TILES ? triggerWinner(team) : openChallenge(team, target), 450);
-      }, 740);
-    });
-
-    function openChallenge(team, tileNum) {
-      selectedOptionIndex = null;
-      modalRationaleInput.value = '';
-      teacherOverrideToggle.checked = false;
-      nagCount = 0; clearInterval(nagInterval);
-      nagAlertBanner.classList.add('hidden');
-      modalFeedback.classList.add('hidden');
-      btnSubmitAnswer.classList.remove('hidden');
-      btnContinueTurn.classList.add('hidden');
-      modalSvgSection.classList.add('hidden');
-
-      let type = 'standard', q = QUESTIONS.standard[tileNum % QUESTIONS.standard.length];
-      let badgeText = 'Standard Tile · 4.1.1', headerClass = 'bg-slate-50 border-slate-200', badgeClass = 'bg-slate-700';
-      if (TOLL_TILES.includes(tileNum)) { type = 'toll'; q = QUESTIONS.tolls[tileNum]; badgeText = 'Blueprint Toll · 4.1.2'; headerClass = 'bg-indigo-50 border-indigo-200'; badgeClass = 'bg-indigo-600'; }
-      else if (LADDERS[tileNum]) { type = 'ladder'; q = QUESTIONS.ladders[tileNum]; badgeText = 'Ladder Climb'; headerClass = 'bg-emerald-50 border-emerald-200'; badgeClass = 'bg-emerald-600'; }
-      else if (SNAKES[tileNum]) { type = 'snake'; q = QUESTIONS.snakes[tileNum]; badgeText = 'Snake Trap'; headerClass = 'bg-rose-50 border-rose-200'; badgeClass = 'bg-rose-600'; }
-
-      activeChallenge = { team, tileNum, type, question: q };
-      modalHeader.className = `px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 border-b ${headerClass}`;
-      modalBadge.className = `px-2.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wide text-white ${badgeClass}`;
-      modalBadge.textContent = badgeText;
-      modalTitle.textContent = `Tile ${tileNum}: ${q.title}`;
-      modalTeamPill.textContent = team.name;
-      modalPrompt.textContent = q.prompt;
-
-      if (q.constructionKey) {
-        currentConstructionKey = q.constructionKey; currentSvgStep = 0;
-        modalSvgSection.classList.remove('hidden'); renderConstructionStep();
-      }
-
-      modalOptions.innerHTML = q.options.map((opt, idx) => `
-        <button type="button" data-idx="${idx}" class="option-btn text-left p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-400 flex items-start gap-3 cursor-pointer">
-          <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0">${String.fromCharCode(65 + idx)}</span>
-          <span class="text-sm font-semibold text-slate-800">${opt}</span>
-        </button>
-      `).join('');
-
-      document.querySelectorAll('.option-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          selectedOptionIndex = +btn.dataset.idx;
-          document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('border-indigo-600', 'bg-indigo-50'));
-          btn.classList.add('border-indigo-600', 'bg-indigo-50');
-        });
-      });
-
-      startChallengeTimer();
-      challengeModal.classList.remove('hidden'); challengeModal.classList.add('flex');
-    }
-
-    function renderConstructionStep() {
-      const steps = CONSTRUCTIONS[currentConstructionKey], s = steps[currentSvgStep];
-      constructionSvg.innerHTML = s.svg;
-      svgStepLabel.textContent = `Step ${currentSvgStep + 1} / ${steps.length}`;
-      svgStepTitle.textContent = s.title; svgStepDesc.textContent = s.desc;
-      $('btn-svg-prev').disabled = currentSvgStep === 0;
-      $('btn-svg-next').disabled = currentSvgStep === steps.length - 1;
-    }
-
-    btnSubmitAnswer.addEventListener('click', () => {
-      if (selectedOptionIndex === null) { showToast('Select an answer option first!'); return; }
-      const check = validateReason(modalRationaleInput.value);
-      const override = teacherOverrideToggle.checked;
-      if (!check.ok && !override) { triggerNagLoop(check); return; }
-
-      clearInterval(nagInterval); clearInterval(timerInterval);
-      nagAlertBanner.classList.add('hidden');
-
-      const { team, tileNum, type, question } = activeChallenge;
-      const isCorrect = selectedOptionIndex === question.correct;
-      const reasonStatus = override && !check.ok ? 'Teacher Override' : 'Verified';
-      const rationale = modalRationaleInput.value.trim() || '(Teacher override)';
-
-      document.querySelectorAll('.option-btn').forEach((btn, idx) => {
-        btn.disabled = true;
-        if (idx === question.correct) btn.classList.add('border-emerald-500', 'bg-emerald-50');
-        else if (idx === selectedOptionIndex && !isCorrect) btn.classList.add('border-rose-500', 'bg-rose-50');
-      });
-
-      let outcome = '';
-      if (type === 'ladder') {
-        if (isCorrect) { team.position = LADDERS[tileNum]; team.score += 15; outcome = `Climbed to Tile ${team.position}!`; }
-        else outcome = `Stayed on Tile ${tileNum}.`;
-      } else if (type === 'snake') {
-        if (isCorrect) { team.position = SNAKES[tileNum].half; team.score += 10; outcome = `Halved slide to Tile ${team.position}!`; }
-        else { team.position = SNAKES[tileNum].full; outcome = `Slid to Tile ${team.position}.`; }
-      } else if (type === 'toll') {
-        if (!team.tollsCleared.includes(tileNum)) team.tollsCleared.push(tileNum);
-        team.score += isCorrect ? 20 : 5;
-        outcome = `Toll ${tileNum} logged (${reasonStatus}).`;
-      } else {
-        if (isCorrect) team.score += 10;
-        outcome = isCorrect ? '+10 pts.' : '0 pts.';
-      }
-
-      playTone(isCorrect ? 784 : 260, 0.22, isCorrect ? 'sine' : 'sawtooth');
-      modalFeedback.classList.remove('hidden');
-      modalFeedback.className = isCorrect
-        ? 'rounded-2xl p-3.5 text-sm font-semibold border-2 bg-emerald-50 border-emerald-300 text-emerald-900'
-        : 'rounded-2xl p-3.5 text-sm font-semibold border-2 bg-rose-50 border-rose-300 text-rose-900';
-      modalFeedback.innerHTML = `<p class="font-extrabold mb-1">${isCorrect ? '✓ Correct!' : '✕ Incorrect'} — ${outcome}</p><p class="text-xs">${question.explain}</p>`;
-
-      verificationLog.unshift({
-        teamName: team.name, teamColor: team.color, tile: tileNum, type,
-        isCorrect, reasonStatus, rationale, outcome,
-        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-      });
-
-      renderTokens(team.id); renderScoreboard(); renderLog();
-      btnSubmitAnswer.classList.add('hidden'); btnContinueTurn.classList.remove('hidden');
-    });
-
-    btnContinueTurn.addEventListener('click', () => {
-      clearInterval(nagInterval);
-      challengeModal.classList.add('hidden'); challengeModal.classList.remove('flex');
-      currentTurnIndex = (currentTurnIndex + 1) % teams.length;
-      isRolling = false; btnRoll.disabled = false;
-      updateTurnIndicator(); renderScoreboard();
-      turnStatusMsg.textContent = `Ready! ${teams[currentTurnIndex].name}, roll the 3D dice.`;
-    });
-
-    function renderLog() {
-      if (!verificationLog.length) { logEmpty.classList.remove('hidden'); return; }
-      logEmpty.classList.add('hidden');
-      logContainer.innerHTML = verificationLog.map(e => `
-        <div class="bg-white rounded-xl p-2.5 border border-slate-200 text-xs">
-          <div class="flex items-center justify-between gap-2 mb-1">
-            <span class="font-extrabold flex items-center gap-1.5 text-slate-800"><span class="w-2.5 h-2.5 rounded-full" style="background:${e.teamColor}"></span>${e.teamName} · T${e.tile}</span>
-            <span class="px-1.5 py-0.5 rounded font-bold text-[10px] ${e.isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${e.reasonStatus} · ${e.isCorrect ? '✓' : '✕'}</span>
-          </div>
-          <p class="text-[11px] text-slate-600 italic">"${e.rationale}"</p>
-          <p class="text-[10px] text-slate-400 mt-1">${e.outcome} · ${e.time}</p>
-        </div>
-      `).join('');
-    }
-
-    function buildCSV() {
-      const head = 'Time,Team,Tile,Type,Result,ReasonStatus,Rationale,Outcome';
-      const rows = verificationLog.slice().reverse().map(e => [e.time, `"${e.teamName.replace(/"/g,'""')}"`, e.tile, e.type, e.isCorrect ? 'CORRECT' : 'INCORRECT', `"${e.reasonStatus}"`, `"${e.rationale.replace(/"/g,'""')}"`, `"${e.outcome}"`].join(','));
-      return [head, ...rows].join('\n');
-    }
-
-    function showToast(msg) {
-      $('toast-msg').textContent = msg;
-      $('toast').classList.remove('hidden'); $('toast').classList.add('flex');
-      setTimeout(() => { $('toast').classList.add('hidden'); $('toast').classList.remove('flex'); }, 2200);
-    }
-
-    $('btn-mute').addEventListener('click', () => {
-      sfxEnabled = !sfxEnabled;
-      $('btn-mute').textContent = sfxEnabled ? '🔊 SFX On' : '🔇 Muted';
-    });
-    $('btn-timer-toggle').addEventListener('click', () => {
-      timerPaused = !timerPaused;
-      $('btn-timer-toggle').textContent = timerPaused ? 'Resume' : 'Pause';
-    });
-    $('btn-timer-reset').addEventListener('click', startChallengeTimer);
-    $('btn-dismiss-nag').addEventListener('click', () => nagAlertBanner.classList.add('hidden'));
-    $('btn-svg-prev').addEventListener('click', () => { if (currentSvgStep > 0) { currentSvgStep--; renderConstructionStep(); } });
-    $('btn-svg-next').addEventListener('click', () => { if (currentSvgStep < CONSTRUCTIONS[currentConstructionKey].length - 1) { currentSvgStep++; renderConstructionStep(); } });
-    $('btn-copy-log').addEventListener('click', () => {
-      const ta = document.createElement('textarea'); ta.value = buildCSV(); document.body.appendChild(ta); ta.select();
-      document.execCommand('copy'); document.body.removeChild(ta); showToast('CSV copied!');
-    });
-    const exportCSV = () => {
-      const blob = new Blob([buildCSV()], { type: 'text/csv' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = 'DamUlar_4_1_Log.csv'; a.click(); URL.revokeObjectURL(url);
-      showToast('CSV exported!');
+      diceOut.textContent = `Dice: ${roll}`;
+      pos = Math.min(30, pos + roll);
+      const sp = SPECIAL[pos];
+      if (sp && sp.to) pos = sp.to;
+      showTile(pos);
     };
-    $('btn-export-log').addEventListener('click', exportCSV);
-    $('btn-winner-export').addEventListener('click', exportCSV);
-    $('btn-rubric').addEventListener('click', () => { $('rubric-modal').classList.remove('hidden'); $('rubric-modal').classList.add('flex'); });
-    $('btn-close-rubric').addEventListener('click', () => { $('rubric-modal').classList.add('hidden'); $('rubric-modal').classList.remove('flex'); });
-    teamCountSelect.addEventListener('change', initGame);
-    $('btn-reset').addEventListener('click', () => { initGame(); showToast('Game reset!'); });
-    $('btn-winner-reset').addEventListener('click', () => { $('winner-modal').classList.add('hidden'); $('winner-modal').classList.remove('flex'); initGame(); });
-    function triggerWinner(team) { gameEnded = true; btnRoll.disabled = true; $('winner-title').textContent = `${team.name} Wins!`; $('winner-modal').classList.remove('hidden'); $('winner-modal').classList.add('flex'); }
 
-    window.addEventListener('load', () => { buildBoard(); initGame(); });
+    toggleAns.onclick = () => {
+      const isShow = answerBox.classList.toggle('show');
+      toggleAns.textContent = isShow ? 'Hide Answer' : 'Show Answer';
+    };
+
+    document.getElementById('resetBtn').onclick = () => {
+      pos = 1;
+      diceOut.textContent = 'Dice: -';
+      showTile(1);
+    };
+
+    showTile(1);
   </script>
 </body>
 </html>
