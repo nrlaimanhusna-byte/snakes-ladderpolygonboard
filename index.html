@@ -545,27 +545,37 @@
     };
 
     const QUESTIONS = {
-      standard: [
-        { title: 'Regular Octagon Properties', prompt: 'A regular octagon has 8 equal sides. What is ONE interior angle and its lines of symmetry?', options: ['135° and 8 lines of symmetry', '120° and 6 lines of symmetry', '140° and 8 lines of symmetry', '1080° and 4 lines of symmetry'], correct: 0, explain: 'Exterior = 360° ÷ 8 = 45°; interior = 180° − 45° = 135°; symmetry = 8.' },
-        { title: 'Composite Hexagon + Square', prompt: 'A regular hexagon shares one side with a square. Find the reflex angle outside both at the shared vertex.', options: ['150°', '210°', '120°', '90°'], correct: 0, explain: '360° − (120° + 90°) = 150°.' },
-        { title: 'Regular Pentagon Angles', prompt: 'Find one interior angle and one exterior angle of a regular pentagon.', options: ['Interior = 108°, Exterior = 72°', 'Interior = 120°, Exterior = 60°', 'Interior = 100°, Exterior = 80°', 'Interior = 540°, Exterior = 72°'], correct: 0, explain: 'Exterior = 360° ÷ 5 = 72°; interior = 180° − 72° = 108°.' },
-        { title: 'Regular Decagon Exterior', prompt: 'What is the exterior angle of a regular 10-sided decagon?', options: ['36°', '40°', '144°', '30°'], correct: 0, explain: '360° ÷ 10 = 36°.' }
-      ],
-      ladders: {
-        4:  { title: 'Ladder Climb (4 → 14)', prompt: 'Why is the sum of exterior angles ALWAYS 360° for any convex polygon?', options: ['One full rotation around the perimeter equals 360°.', 'Every polygon has 4 right angles.', '(n−2)×180° always equals 360°.', 'Only regular polygons sum to 360°.'], correct: 0, explain: 'Turning along each exterior angle completes one full 360° turn.' },
-        9:  { title: 'Ladder Climb (9 → 19)', prompt: 'A regular n-gon has exterior angle 24°. Find n and one interior angle.', options: ['n = 15 sides; interior = 156°', 'n = 7.5 sides; interior = 48°', 'n = 336 sides; interior = 156°', 'n = 24 sides; interior = 156°'], correct: 0, explain: 'n = 360° ÷ 24° = 15; interior = 180° − 24° = 156°.' },
-        16: { title: 'Ladder Climb (16 → 26)', prompt: 'Why is 180° − (360° ÷ 12) fast for a regular dodecagon?', options: ['Interior + exterior pair = 180° on a straight line.', '12-sided shapes have no exterior angles.', '360° ÷ 12 is the interior angle.', 'Sum formula fails above 10 sides.'], correct: 0, explain: '360° ÷ 12 = 30° exterior, so interior = 150°.' }
-      },
-      snakes: {
-        17: { title: 'Snake Trap (17)', prompt: 'Teammate says a regular pentagon’s interior angle is 540°. Spot the error to halve slide (17 → 11)!', options: ['540° is the SUM of 5 angles; each is 108°.', '540° is the exterior angle.', 'Sum should be 720°.', 'No error.'], correct: 0, explain: '540° ÷ 5 = 108° per angle.' },
-        24: { title: 'Snake Trap (24)', prompt: 'Claim: "Irregular polygons have no symmetry or equal exterior angles." Halve slide (24 → 18)!', options: ['False — a rectangle has 2 symmetry lines & 90° exterior angles.', 'True — only regular shapes have symmetry.', 'True — sum is 180°.', 'False — always 4 lines.'], correct: 0, explain: 'A rectangle is irregular yet has 2 lines of symmetry and 4 equal exterior angles.' },
-        28: { title: 'Snake Trap (28)', prompt: 'Triangle (60°) + square (90°) outside angle is claimed as 150°. Halve slide (28 → 21)!', options: ['Around a point = 360°, so outside = 210°.', 'Triangle interior = 90°.', 'Around a point = 180°.', 'Square interior = 60°.'], correct: 0, explain: '360° − (60° + 90°) = 210°.' }
-      },
-      tolls: {
-        10: { title: 'Blueprint Toll 1: Hexagon (4.1.2)', constructionKey: 'hexagon', prompt: 'Why must compass radius r equal the side length of a regular hexagon?', options: ['Equal chords of length r form 60° central angles (6 equilateral triangles).', 'Circles only have 6 points.', 'Diameter equals 120°.', 'Any radius makes 90°.'], correct: 0, explain: '6 equilateral triangles around O fit 360° ÷ 6 = 60°.' },
-        22: { title: 'Blueprint Toll 2: Octagon (4.1.2)', constructionKey: 'octagon', prompt: 'Why can stepping off 45° repeatedly with a protractor fail to close an octagon?', options: ['Small angle errors compound × 8 around the circle.', '360° is not divisible by 8.', 'Octagons use 60° angles.', 'Compass cannot draw octagons.'], correct: 0, explain: 'Compounding error leaves a visible gap at the final vertex.' }
-      }
-    };
+  1: null,
+  2: { q: "Nyatakan satu sifat geometri utama yang membezakan poligon sekata daripada poligon tak sekata.", a: "Semua sisi sama panjang dan semua sudut pedalaman sama besar." },
+  3: { q: "Hitung satu sudut pedalaman bagi segi empat sama.", a: "90° ((4 - 2) × 180° ÷ 4 = 90°)." },
+  4: { q: "Tangga 4→14: Mengapa hasil tambah sudut peluaran poligon cembung sentiasa 360°?", a: "Satu pusingan lengkap mengelilingi perimeter kembali ke arah asal, tanpa bergantung kepada n." },
+  5: { q: "Berapakah paksi simetri bagi pentagon sekata?", a: "5 paksi simetri (poligon sekata bersisi n mempunyai n paksi simetri)." },
+  6: { q: "Cari satu sudut peluaran bagi heksagon sekata.", a: "60° (360° ÷ 6 = 60°)." },
+  7: { q: "Hitung hasil tambah sudut pedalaman bagi heptagon.", a: "900° ((7 - 2) × 180° = 900°)." },
+  8: { q: "Jika sudut pedalaman poligon sekata ialah 135°, apakah sudut peluarannya?", a: "45° (180° - 135° = 45°)." },
+  9: { q: "Tangga 9→19: Jelaskan hubungan antara sudut peluaran dan sudut pedalaman poligon sekata.", a: "Saling melengkapi pada garis lurus: pedalaman + peluaran = 180°." },
+  10: null,
+  11: { q: "Hitung satu sudut pedalaman bagi dekagon sekata.", a: "144° (peluaran 36°, pedalaman 180° - 36° = 144°)." },
+  12: { q: "Berapakah bilangan sisi (n) poligon sekata jika setiap sudut pedalamannya 120°?", a: "6 sisi (peluaran 60°, n = 360° ÷ 60° = 6)." },
+  13: { q: "Nyatakan hasil tambah sudut pedalaman bagi nonagon.", a: "1260° ((9 - 2) × 180° = 1260°)." },
+  14: { q: "Mengapa segi empat tepat bukan poligon sekata walaupun semua sudutnya 90°?", a: "Panjang sisi bersebelahan tidak semestinya sama." },
+  15: { q: "Cari sudut tengah bagi setiap sektor apabila membina dodekagon sekata (12 sisi) menggunakan sudut pusat.", a: "30° (360° ÷ 12 = 30°)." },
+  16: { q: "Ular 16→6: Ralat lazim — 540° ialah hasil tambah pentagon, bukan satu sudut. Betulkan.", a: "Satu sudut pedalaman pentagon sekata = 540° ÷ 5 = 108°." },
+  17: { q: "Tangga 17→27: Jika sudut peluaran = 24°, berapakah n bagi poligon sekata dan nyatakan sebab?", a: "n = 15 sisi (360° ÷ 24° = 15), membahagi 360° sama rata." },
+  18: { q: "Berapakah satu sudut peluaran bagi oktagon sekata?", a: "45° (360° ÷ 8 = 45°)." },
+  19: { q: "Hitung satu sudut pedalaman bagi heptagon sekata (bundarkan kepada 2 tempat perpuluhan).", a: "128.57° (180° - 360° ÷ 7)." },
+  20: { q: "Mengapa pembinaan heksagon sekata dengan jangka lukis boleh menggunakan jejari yang sama sebagai panjang sisi?", a: "Membentuk 6 segi tiga sama sisi bersudut pusat 60°." },
+  21: { q: "Jika hasil tambah sudut pedalaman suatu poligon ialah 1800°, berapakah bilangan sisinya?", a: "12 sisi ((n - 2) × 180° = 1800°)." },
+  22: null,
+  23: { q: "Berapakah sudut peluaran bagi poligon sekata bersisi 20 (icosagon)?", a: "18° (360° ÷ 20 = 18°)." },
+  24: { q: "Ular 24→13: Bandingkan simetri paksi poligon sekata dengan poligon tak sekata.", a: "Poligon sekata bersisi n ada n paksi simetri; poligon tak sekata biasanya tiada atau kurang." },
+  25: { q: "Hitung satu sudut pedalaman bagi poligon sekata yang mempunyai sudut peluaran 30°.", a: "150° (180° - 30° = 150°)." },
+  26: { q: "Dalam pembinaan sudut 60° menggunakan jangka lukis dan pembaris lurus, mengapa lengkok diperlukan?", a: "Menetapkan sisi sama panjang supaya terbentuk segi tiga sama sisi." },
+  27: { q: "Adakah 100° boleh menjadi sudut pedalaman bagi poligon sekata? Terangkan.", a: "Tidak; 360° ÷ (180° - 100°) = 4.5 (bukan integer)." },
+  28: { q: "Cari hasil tambah sudut pedalaman bagi dekagon.", a: "1440° ((10 - 2) × 180° = 1440°)." },
+  29: { q: "Ular 29→18: Cari sudut refleks pada bucu kongsi gabungan segi empat sama dan heksagon sekata (tanpa pertindihan).", a: "360° - (90° + 120°) = 150° (semak semula label sudut refleks >180° pada rajah anda)." },
+  30: { q: "Nyatakan satu alasan mengapa semakan sudut peluaran lebih cepat untuk menguji ketepatan poligon sekata.", a: "360° ÷ n hanya perlu satu bahagian tanpa kira jumlah pedalaman dahulu." }
+};
 
     // ---------------- AUDIO (Web Audio API) ----------------
     let sfxEnabled = true;
